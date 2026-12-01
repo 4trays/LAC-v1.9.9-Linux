@@ -15,15 +15,14 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Create TAR.GZ
         run: |
-          tar -czf "${GITHUB_REPOSITORY##*/}-${GITHUB_REF_NAME}.tar.gz" \
-            --exclude=.git \
-            --exclude=.github \
-            .
+          git archive \
+            --format=tar.gz \
+            --prefix="${GITHUB_REPOSITORY##*/}/" \
+            HEAD \
+            -o "${GITHUB_REPOSITORY##*/}-${GITHUB_REF_NAME}.tar.gz"
 
       - name: Upload to Release
         uses: softprops/action-gh-release@v2
